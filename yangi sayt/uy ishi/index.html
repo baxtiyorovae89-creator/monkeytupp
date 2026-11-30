@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111312">
+  <meta name="description" content="Tezlik va aniqlikni oshirish uchun qulay klaviatura mashqi.">
+  <title>Keyzen — yozish tezligini sinab ko‘ring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Keyzen bosh sahifa">
+        <span class="brand-icon" aria-hidden="true">⌘</span>
+        <span>keyzen<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Asosiy menyu">
+        <a class="nav-link active" href="#test"><span aria-hidden="true">⌨</span> Mashq</a>
+        <a class="nav-link" href="#settings"><span aria-hidden="true">⚙</span> Sozlamalar</a>
+      </nav>
+      <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Rang rejimini almashtirish" title="Rang rejimi">☼</button>
+    </header>
+
+    <main>
+      <section class="intro" id="test">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="live-dot"></span> BUGUN O‘ZINGIZNI SINAB KO‘RING</p>
+          <h1>Har bir tugma — <span>yangi rekord.</span></h1>
+          <p class="intro-subtitle">Shoshilmang. Ritmni toping. Har kuni biroz yaxshiroq yozing.</p>
+        </div>
+        <div class="best-card">
+          <span class="best-icon" aria-hidden="true">✦</span>
+          <div><small>ENG YAXSHI TEZLIK</small><strong><span id="bestWpm">—</span> <small>WPM</small></strong></div>
+        </div>
+      </section>
+
+      <section class="practice-card" aria-label="Yozish mashqi">
+        <div class="mode-bar">
+          <div class="mode-switch" role="group" aria-label="Mashq turi">
+            <button class="mode-button active" type="button" data-mode="time">◷ <span>Vaqt</span></button>
+            <button class="mode-button" type="button" data-mode="words">≡ <span>So‘zlar</span></button>
+          </div>
+          <div class="mode-options" id="timeOptions" aria-label="Mashq davomiyligi">
+            <button class="option-button" type="button" data-value="15">15</button>
+            <button class="option-button active" type="button" data-value="30">30</button>
+            <button class="option-button" type="button" data-value="60">60</button>
+            <button class="option-button" type="button" data-value="120">120</button>
+            <span class="option-unit">soniya</span>
+          </div>
+          <div class="mode-options hidden" id="wordOptions" aria-label="So‘zlar miqdori">
+            <button class="option-button active" type="button" data-value="10">10</button>
+            <button class="option-button" type="button" data-value="25">25</button>
+            <button class="option-button" type="button" data-value="50">50</button>
+            <button class="option-button" type="button" data-value="100">100</button>
+            <span class="option-unit">so‘z</span>
+          </div>
+          <div class="live-indicator"><span class="live-dot"></span> <span id="statusText">TAYYOR</span></div>
+        </div>
+
+        <div class="test-area" id="testArea">
+          <div class="test-meta">
+            <div class="timer-block"><span class="timer-label">QOLGAN VAQT</span><strong id="timer">30</strong></div>
+            <div class="live-stats">
+              <div><span>TEZLIK</span><strong id="liveWpm">0 <small>WPM</small></strong></div>
+              <div><span>ANIQLIK</span><strong id="liveAccuracy">100<small>%</small></strong></div>
+            </div>
+          </div>
+          <div class="typing-wrap" id="typingWrap">
+            <div class="typing-text" id="typingText" aria-hidden="true"></div>
+            <textarea id="typingInput" class="typing-input" aria-label="Matnni shu yerga yozing" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+            <div class="focus-overlay" id="focusOverlay"><span class="enter-key">↵</span><span>boshlash uchun yozishni boshlang</span><kbd>Tab</kbd> <span class="plus">+</span> <kbd>Enter</kbd></div>
+          </div>
+          <div class="test-bottom">
+            <span class="keyboard-hint"><kbd>Tab</kbd> <span>+</span> <kbd>Enter</kbd> <span>— qayta boshlash</span></span>
+            <button class="restart-button" id="restartButton" type="button"><span aria-hidden="true">↻</span> Qayta boshlash</button>
+          </div>
+        </div>
+
+        <div class="result-panel hidden" id="resultPanel" aria-live="polite">
+          <div class="result-heading"><span class="result-sparkle">✦</span><div><p class="eyebrow">MASHQ YAKUNLANDI</p><h2>Zo‘r natija. Davom eting!</h2></div></div>
+          <div class="result-stats">
+            <div><span>TEZLIK</span><strong id="resultWpm">0</strong><small>WPM</small></div>
+            <div><span>ANIQLIK</span><strong id="resultAccuracy">100</strong><small>%</small></div>
+            <div><span>TO‘G‘RI BELGILAR</span><strong id="resultCorrect">0</strong><small>ta</small></div>
+            <div><span>XATOLAR</span><strong id="resultErrors">0</strong><small>ta</small></div>
+          </div>
+          <button class="primary-button" id="resultRestart" type="button">Yana bir marta <span>→</span></button>
+        </div>
+      </section>
+
+      <section class="settings-section" id="settings">
+        <div class="section-title"><div><p class="eyebrow">O‘ZINGIZGA MOSLANG</p><h2>Mashq sozlamalari</h2></div><span class="settings-note">O‘zgarishlar avtomatik saqlanadi</span></div>
+        <div class="settings-grid">
+          <label class="setting-card" for="fontSelect">
+            <span class="setting-icon">Aa</span>
+            <span class="setting-copy"><strong>Matn shrifti</strong><small>O‘qish qulay bo‘lgan shriftni tanlang</small></span>
+            <select id="fontSelect" aria-label="Matn shriftini tanlash">
+              <option value="mono">Mono</option>
+              <option value="sans">Sans-serif</option>
+              <option value="serif">Serif</option>
+              <option value="rounded">Yumaloq</option>
+            </select>
+          </label>
+          <div class="setting-card size-setting">
+            <span class="setting-icon">↕</span>
+            <div class="setting-copy"><label for="fontSize"><strong>Shrift o‘lchami</strong></label><small>Matn kattaligini moslang</small></div>
+            <div class="size-control"><input id="fontSize" type="range" min="18" max="36" value="25" aria-label="Shrift o‘lchami"><output id="fontSizeValue" for="fontSize">25 px</output></div>
+          </div>
+        </div>
+      </section>
+      <p class="footer-note">Barmoqlaringizni uy tugmalariga qo‘ying va o‘z ritmingizni toping <span>✦</span></p>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
